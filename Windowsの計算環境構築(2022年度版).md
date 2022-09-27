@@ -188,32 +188,15 @@ WSLターミナル上でJupyter Labのサーバが立ち上がり、別途Window
 Jupyter の利用を終了するには、Webブラウザを閉じただけだと、WSL上のサーバが起動し続けています（ですので、同じアドレスにアクセスすれば作業再開できます）。Jupyter上部タブ [FIle] - [Shut Down] とするか、または、ターミナル上で [Cntr + c] を押した後 [y] でJupyterサーバをシャットダウンできます。  
 ![jupyter_interupt](https://user-images.githubusercontent.com/61172338/154426034-80a19311-ac31-4da0-a559-b4977ba61110.png)
 
-#### 外部スパコンでの Jupyter Lab の利用
-上述のように、Jupyter Labのサーバと表示するWebブラウザは切り離されています。外部スパコンで Jupyter Lab を利用する場合、(i) リモートデスクトップ接続（プラズマシミュレータ可視化処理サーバなど）、または、(ii) SSH ポートフォワーディングを利用し、Jupyter Labのサーバはスパコン上で起動し、ローカルのWebブラウザに表示する、のいずれかになるかと思います。(ii)の方法については、関連する [Issue #55 外部スパコンにおける Jupyter Lab の利用：SSHポートフォワーディング](55) を参照ください。
 
 
-
-## ６．（必要に応じて）ParaView環境構築
-https://www.paraview.org/  からWSLにダウンロード・インストールで出来ると思いますが、WSL上でのParaView利用はまだ試していません。やってみた人、情報求む。
-※少なくとも、WindowsからWSL内のファイルにアクセスしたり、逆にWSLからWindows上のファイルにアクセスしたりすると遅くなるので、Windows用Paraviewをインストールして使う場合は、ファイルもWindows側に置いてからアクセスするようにする。
-
-
-
-## ７．（必要に応じて）LaTeX環境構築
-WSL上でもLaTeXを使いたい場合（GKVコードのfig_stdoutとか）。常にWindows側でしかTeX文書を編集しない場合はインストール不要。
+## ５．（必要に応じて）LaTeX環境構築
+WSL上でもLaTeXを使いたい場合は以下の設定を行います。常にWindows側でしかTeX文書を編集しない場合はインストール不要。
 ~~~
 sudo apt install texlive-lang-cjk   # 中日韓語版TeX Live → platex, dvipdfm コマンドが使えるようになる。
 sudo apt install texlive-fonts-recommended texlive-fonts-extra    # TeX 用拡張フォント
 sudo apt install evince    # PDFビューア（もしWSL上になければ）
 ~~~
-
-
-
-## ８．（必要に応じて）Spack環境構築
-SpackはLawrence Livermore National Laboratoryで開発されているスパコン向けのパッケージ管理ツールで、各自のローカル環境下に様々な数値計算用パッケージをインストールして使用することができます。基本的にすべてソースからbuildするようなので、ちょっと時間はかかります。並列計算周りは Spack に一本化すると、以下のローカルのspackディレクトリを削除するだけで完全消去可能なので、環境が汚れなくてよさそう。
-[https://spack.readthedocs.io/en/latest/](https://spack.readthedocs.io/en/latest/)  
-※少し試してみた限り、環境によってコンパイルが中断されてしまったり、まだ使い方には癖がありそうなので、そのうち別のIssueにまとめたいと思います。
-
 
 
 
