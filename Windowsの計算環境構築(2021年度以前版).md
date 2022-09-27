@@ -2,13 +2,14 @@
 
 ***注意***  
 - ***以下の通り行えば必ず環境構築できることを保証するものではありません。自己責任でお願いします。***
-- 基本的には[[Windowsの計算環境構築(2022年度版)|Windowsの計算環境構築(2022年度版)]]の方法を先に試すことを推奨します。WSL2によるGUIアプリの利用にPCが対応してない場合に、MobaXtermをターミナル兼Xサーバとして利用する方法を以下で紹介しています。
+- 基本的には[[Windowsの計算環境構築(2022年度版)|Windowsの計算環境構築(2022年度版)]]の方法を先に試すことを推奨します。WSL2によるGUIアプリの利用にPCが対応してない場合に、MobaXtermを利用する方法を以下で紹介しています。
 
 ## 概要
-目標: WindowsローカルPC上でWSLを利用することで、Unix/Linux利用環境を構築する。PythonはMinicondaを利用して自分のホームディレクトリ下に構築し、自由にパッケージの追加や削除を行えるようにする。
+目標: MobaXtermをターミナル兼Xサーバとして利用する。WSLを利用してWindowsローカルPC上にUnix/Linux利用環境を構築し、そのWSLにMobaXtermからログインするようなイメージ。PythonはMinicondaを利用して自分のホームディレクトリ下に構築し、自由にパッケージの追加や削除を行えるようにする。
 
 - Windows上でインストールするソフトウェア
-    - Windows Subsystem for Linux (略称：WSL。Windows上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。GUI表示に必要なX serverなども自動で連動してくれる。)
+    - MobaXterm（Windows上で動作する X server / SSH cliant / ターミナル）
+    - Windows Subsystem for Linux (略称：WSL。Windows10上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。)
 - ターミナルからWSLにインストールするソフトウェア
     - build-essential # Cコンパイラ等
     - gnuplot # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
