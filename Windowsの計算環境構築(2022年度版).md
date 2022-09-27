@@ -74,14 +74,13 @@ sudo apt upgrade   # 更新プログラムのインストール（途中、Do yo
 ```
 sudo apt install build-essential gnuplot wget
 ```
-適切にインストールされていれば、`which gfortran` などとコマンドの場所を確認すると、 /usr/bin/gfortran と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
+適切にインストールされていれば、`which gnuplot` などとコマンドの場所を確認すると、 /usr/bin/gnuplot と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。  
 ![gnuplot](https://user-images.githubusercontent.com/61172338/154177349-6503790e-c10a-4a2b-9bd0-a0d4316d41df.png)
 
 
 
 ## ３．Python環境構築１（Miniconda3のインストール）
-https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、P研クラスタや外部スパコンでも環境構築が応用できるように、ホームディレクトリ以下にインストールする。Python環境構築の参考資料：
-[スパコンで機械学習（Python環境構築編）東京大学情報基盤センター.pdf](https://github.com/P-Lab-NU/Docs/files/4418782/Python.pdf)
+https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、将来的に外部スパコン等でも環境構築が応用できるように、ホームディレクトリ以下にインストールする。
 
 ```
 cd           # ホームディレクトリに移動
@@ -91,10 +90,10 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh    # 
 chmod +x Miniconda3-latest-Linux-x86_64.sh    # インストーラに実行権限を付与。
 ./Miniconda3-latest-Linux-x86_64.sh -p ~/mylib/Miniconda3    # ~/mylib/Miniconda3内にインストールを実行。 
 ```
-途中、「ライセンスの承諾?」→yes,「インストール先パスの確認」→間違いなければEnter,「Miniconda3の初期化?」→yes。インストール後、ターミナルを再起動するように指示あり。
-![miniconda_install2](https://user-images.githubusercontent.com/61172338/154178768-f03516e1-e9ea-4a23-9426-dd6fb2e42d69.png)
-ターミナルを再起動すると、bashのプロンプトの前に (base) という表示が追加されていればインストールできている。
-![miniconda_install3](https://user-images.githubusercontent.com/61172338/154178164-af52980c-bf79-40a8-ac69-a910c5a739a0.png)
+途中、「ライセンスの承諾?」→yes,「インストール先パスの確認」→間違いなければEnter,「Miniconda3の初期化?」→yes。インストール後、ターミナルを再起動するように指示あり。  
+![miniconda_install2](https://user-images.githubusercontent.com/61172338/154178768-f03516e1-e9ea-4a23-9426-dd6fb2e42d69.png)  
+ターミナルを再起動すると、bashのプロンプトの前に (base) という表示が追加されていればインストールできている。  
+![miniconda_install3](https://user-images.githubusercontent.com/61172338/154178164-af52980c-bf79-40a8-ac69-a910c5a739a0.png)  
 
 #### Miniconda3 の設定
 デフォルトでは、Pythonの様々なパッケージをAnacondaのdefaultsチャネルからインストールが行われるが、Anacondaは有償化の動きがあるため、デフォルトのチャネルをconda-forgeに変更しておく。
