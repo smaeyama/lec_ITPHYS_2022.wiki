@@ -200,7 +200,7 @@ sudo apt install evince    # PDFビューア（もしWSL上になければ）
 
 
 
-### 蛇足
+## 蛇足
 ※最新WSL環境構築の便利さ（2022年）
 [Issue #67 Windowsの計算環境構築：MobaXterm+WSL (2021年版)](67)で説明していた通り、MobaXtermというアプリをターミナル兼X serverとして利用してきて、それでもCygwin時代よりはずいぶん改善されたわけだが、どうせならMicrosoftのみで閉じた環境の方が今後の開発・サポートも安心できるのになと思っていた。最新のWSL2ではWSL上でGUIアプリを起動すると、CBL-MarinerというLinuxディストリビューションが背後で起動し、X serverなどの必要な機能を提供してくれるようになった。このため、別途X server用アプリを用意する必要がなくなり、晴れてWSLのみで独立した環境構築が可能になった。`jupyter lab`コマンドだけでシームレスにJupyterが立ち上がるようになったのもすっきり。
 
