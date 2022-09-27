@@ -47,9 +47,9 @@ https://mobaxterm.mobatek.net/  ホームページから、[Download] - [Home ed
 
 #### explorer.exe
 WSL固有のコマンドとして、`explorer.exe` がある。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝する。使い方は、
-~~~
-$ explorer.exe （ディレクトリ名）
-~~~
+```
+explorer.exe （ディレクトリ名）
+```
 ![moba02](https://user-images.githubusercontent.com/61172338/78208573-ac920080-74df-11ea-8732-68694284d057.jpg)  
 Windowsから見ると、WSLのホームディレクトリは `\\\\wsl$\Ubuntu\home\（ユーザー名）`となる。
 逆に、WSLから見ると、Windowsファイルシステムは `/mnt/` 以下に見える。例えば、Cドライブは `/mnt/c/` 。
@@ -59,44 +59,41 @@ Windowsから見ると、WSLのホームディレクトリは `\\\\wsl$\Ubuntu\h
 ## ３．Cコンパイラなどの環境構築（apt コマンド）
 MobaXterm の WSL Ubuntu を起動し、ターミナル上でパッケージのアップデート・インストールを行う。root権限で実行する必要があるので "sudo" を apt コマンドの前につける。apt コマンドは、Debian系Linuxのパッケージ管理用コマンドで、パッケージ間の依存性解決・ダウンロード・インストールを自動で行ってくれる。
 ※apt がうまく動作しない場合、セキュリティソフトの設定の問題の場合がある。セキュリティソフトを最新にアップデートする、MobaXtermを例外に加えるなどの対処を試してみる。
-~~~
-$ sudo apt update    # 更新プログラムの確認（途中、WSLのパスワードを聞かれる）
-$ sudo apt upgrade   # 更新プログラムのインストール（途中、Do you want to continue?には y と答える）
-~~~
+```
+sudo apt update    # 更新プログラムの確認（途中、WSLのパスワードを聞かれる）
+sudo apt upgrade   # 更新プログラムのインストール（途中、Do you want to continue?には y と答える）
+```
 ![apt01](https://user-images.githubusercontent.com/61172338/78208616-c6334800-74df-11ea-9a3a-1cd13ee774fe.jpg)  
 さらに、途中 Restart services during package upgrades without asking? と聞かれる。どちらでもよいが、ひとまず yes で進む。  
 ![apt02](https://user-images.githubusercontent.com/61172338/78208626-cb909280-74df-11ea-99fa-1ca38ab61d30.jpg)    
 これで、既存パッケージ群のアップデート完了。次に、build-essential, gnuplot, wget をインストールする。  
-~~~
-$ sudo apt install build-essential gnuplot wget
-~~~
+```
+sudo apt install build-essential gnuplot wget
+```
 適切にインストールされていれば、$ which gnuplot などとコマンドの場所を確認すると、 /usr/bin/gnuplot と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
 ![apt03](https://user-images.githubusercontent.com/61172338/78208651-d64b2780-74df-11ea-9cf8-e5f2d1544e22.jpg)
 
 
 
 ## ４．Python環境構築１（Miniconda3のインストール）
-https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、P研クラスタや外部スパコンでも環境構築が応用できるように、ホームディレクトリ以下にインストールする。Python環境構築の参考資料：
-[スパコンで機械学習（Python環境構築編）東京大学情報基盤センター.pdf](https://github.com/P-Lab-NU/Docs/files/4418782/Python.pdf)
-
-~~~
-$ cd           # ホームディレクトリに移動
-$ mkdir mylib  # ホームディレクトリ下に mylib/ という各種ソフトウェアインストール用の場所を確保。
-$ cd mylib/    # ~/mylib/ に移動。
-$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh    # Linux用Miniconda3インストーラをダウンロード。
-$ chmod +x Miniconda3-latest-Linux-x86_64.sh    # インストーラに実行権限を付与。
-$ ./Miniconda3-latest-Linux-x86_64.sh -p ~/mylib/Miniconda3    # ~/mylib/Miniconda3内にインストールを実行。 
-~~~
-途中、「ライセンスの承諾?」→yes,「Miniconda3の初期化?」→yes。インストール後、再起動するように指示あり。
-![conda01](https://user-images.githubusercontent.com/61172338/78208754-24602b00-74e0-11ea-8686-1dce140b4843.jpg)  
-ターミナルを再起動すると、bashのプロンプトの前に (base) という表示が追加されていればインストールできている。
-![conda02](https://user-images.githubusercontent.com/61172338/78208760-2924df00-74e0-11ea-8090-7bcafb65028f.jpg)  
+https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、P研クラスタや外部スパコンでも環境構築が応用できるように、ホームディレクトリ以下にインストールする。
+```
+cd           # ホームディレクトリに移動
+mkdir mylib  # ホームディレクトリ下に mylib/ という各種ソフトウェアインストール用の場所を確保。
+cd mylib/    # ~/mylib/ に移動。
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh    # Linux用Miniconda3インストーラをダウンロード。
+chmod +x Miniconda3-latest-Linux-x86_64.sh    # インストーラに実行権限を付与。
+./Miniconda3-latest-Linux-x86_64.sh -p ~/mylib/Miniconda3    # ~/mylib/Miniconda3内にインストールを実行。 
+```
+途中、「ライセンスの承諾?」→yes,「Miniconda3の初期化?」→yes。インストール後、再起動するように指示あり。  
+![conda01](https://user-images.githubusercontent.com/61172338/78208754-24602b00-74e0-11ea-8686-1dce140b4843.jpg)    
+ターミナルを再起動すると、bashのプロンプトの前に (base) という表示が追加されていればインストールできている。  
+![conda02](https://user-images.githubusercontent.com/61172338/78208760-2924df00-74e0-11ea-8090-7bcafb65028f.jpg)    
 さらに、Miniconda3のアップデートを行っておく。
-~~~
-$ conda update conda
-$ conda remove conda-build
-$ conda update --all
-~~~
+```
+conda update conda
+conda update --all
+```
 
 
 
