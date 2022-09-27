@@ -111,36 +111,35 @@ conda コマンドの使い方は付属のヘルプ conda -h や conda create -h
 | $ conda deactivate | 仮想環境を無効化。(base) に戻る。|
 
 以下では仮想環境 (pken) を作成して、そこに jupyterlab, numpy, scipy, matplotlib を追加する。
-~~~
-$ conda create -n pken jupyterlab numpy scipy matplotlib    # 仮想環境 (pken) 作成
-$ conda activate pken    # (pken) を有効化。
-~~~
+```
+conda create -n pken jupyterlab numpy scipy matplotlib    # 仮想環境 (pken) 作成
+conda activate pken    # (pken) を有効化。
+```
 ![conda03](https://user-images.githubusercontent.com/61172338/78208915-8b7ddf80-74e0-11ea-8ce1-6fdbdd3b0d72.jpg)  
 
-仮想環境 (pken) を有効化すると、プロンプトの前の表示が (base) から (pken) に変わる。さらに、numpyを使った計算やmatplotlibで描画できるか試してみよう。
-~~~
-$ python
->>> import matplotlib.pyplot as plt
->>> import numpy as np
->>> x=np.linspace(0,10,100)
->>> y=np.sin(x)
->>> plt.scatter(x,y)
->>> plt.show()
-~~~
+仮想環境 (pken) を有効化すると、プロンプトの前の表示が (base) から (pken) に変わる。さらに、numpyを使った計算やmatplotlibで描画できるか試してみよう。`python`を起動して、以下の簡単なスクリプトを入力してみる。
+```
+import matplotlib.pyplot as plt
+import numpy as np
+x=np.linspace(0,10,100)
+y=np.sin(x)
+plt.scatter(x,y)
+plt.show()
+```
 ![conda04](https://user-images.githubusercontent.com/61172338/78209479-17443b80-74e2-11ea-9c5b-fa1bf6291d33.jpg)  
+
+#### 自動 activate
+シェル環境設定ファイル \~/.bashrc の末尾に `conda activate pken` と書き足し保存しておくと、ターミナルを起動する際に自動的に仮想環境(pken)を有効化してくれる。  
+![bashrc](https://user-images.githubusercontent.com/61172338/154182326-d1800b22-bfeb-4e4e-8084-93775f2aa196.png)  
+※\~/.bashrcの書き換えに不安がある人は、ターミナルを起動する度に`conda activate pken`と毎回打ち込んで、手動で仮想環境 (pken) を有効化してもよい。
+
+#### 追加パッケージのインストール
 さらに、パッケージを追加する場合は、大概は
-~~~
-$ conda intall (パッケージ名)
-~~~
-でよいが、デフォルトの配布先以外（conda-forge など）からでないとインストールできないパッケージもたまにある。`$ conda install -c conda-forge (パッケージ名)`
-また、Anaconda Cloud  https://anaconda.org/  でパッケージ名を検索すれば、インストール方法が出てくる。P研の研究周辺で必要に応じてインストールするパッケージは以下の通り。
-~~~
-$ conda install dask netcdf4 xarray      # NetCDFファイルの読み込みに。
-$ conda install -c conda-forge f90nml    # Fortran90のnamelistファイルの読み込みに。
-$ conda install -c conda-forge pyevtk    # VTKファイルの書き出しに。
-$ conda install networkx pygraphviz      # ネットワーク可視化に。
-$ conda install scikit-learn tensorflow keras    # ニューラルネットワークモデルの構築に。
-~~~
+```
+conda intall (パッケージ名)
+```
+でよいが、デフォルトの配布先以外（conda-forge など）からでないとインストールできないパッケージもたまにある。`conda install -c conda-forge (パッケージ名)`
+また、Anaconda Cloud  https://anaconda.org/  でパッケージ名を検索すれば、インストール方法が出てくる。
 
 ちなみに、ターミナルを起動する度に手動で仮想環境 (pken) を有効化するのが面倒な人は、シェル環境設定ファイル ~/.bashrc の末尾に "conda activate pken" と書き足しておくとよい。
 
