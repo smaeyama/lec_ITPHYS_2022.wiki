@@ -151,19 +151,12 @@ plt.show()
 ```
 conda intall (パッケージ名)
 ```
-でよいが、conda-forge以外の配布先からでないとインストールできないパッケージもたまにある`conda install -c (チャネル名) (パッケージ名)`。また、Anaconda Cloud  https://anaconda.org/  でパッケージ名を検索すれば、インストール方法が出てくる。P研の研究周辺で必要に応じてインストールするパッケージは以下の通り。
-```
-conda install dask netcdf4 xarray             # NetCDFファイルの読み込みに。
-conda install f90nml                          # Fortran90のnamelistファイルの読み込みに。
-conda install pyevtk                          # VTKファイルの書き出しに。
-conda install networkx pygraphviz             # ネットワーク可視化に。
-conda install scikit-learn tensorflow keras   # ニューラルネットワークモデルの構築に。
-```
+でよいが、conda-forge以外の配布先からでないとインストールできないパッケージもたまにある`conda install -c (チャネル名) (パッケージ名)`。また、Anaconda Cloud  https://anaconda.org/  でパッケージ名を検索すれば、インストール方法が出てくる。
 
 
 
-## ５．Python環境構築３（Jupyter Labの動作確認）
-Jupyter Lab はWebブラウザ上で動作するPythonの対話型実行環境です。
+## ５．Python環境構築３（Jupyter Labの動作確認）  
+Jupyter Lab はWebブラウザ上で動作するPythonの対話型実行環境です。  
 
 【便利な点】
 - 解析プログラムを作る際に、コードの一部分だけ実行することが可能。
@@ -176,23 +169,23 @@ Jupyter Lab はWebブラウザ上で動作するPythonの対話型実行環境�
 →【対応策】一時的な対話的処理や解析コード開発段階はJupyter Labのノートブックを利用し、必要に応じてスクリプト化。コマンドライン上で、`jupyter nbconvert --to python (ノートブック名).ipynb`
 
 #### Jupyter Lab の設定
-通常、`jupyter lab` と打ち込むとWebブラウザが起動し、Jupyter Lab の環境が表示されるのですが、今回のWSL環境中では、jupyterlabはWSL(Unix環境)上にインストールされているのに、WebブラウザはWindows上にあるために、そのままではうまく動作せず、少しだけ設定変更が必要です。
+通常、`jupyter lab` と打ち込むとWebブラウザが起動し、Jupyter Lab の環境が表示されるのですが、今回のWSL環境中では、jupyterlabはWSL(Unix環境)上にインストールされているのに、WebブラウザはWindows上にあるために、そのままではうまく動作せず、少しだけ設定変更が必要です。  
 ```
 jupyter lab --generate-config
 ```
-コマンドにより、設定ファイル ~/.jupyter/jupyter_lab_config.py を作成し、テキストエディタで開きます。
-![jupyterlab_config](https://user-images.githubusercontent.com/61172338/154184681-de7e3728-f688-4486-b763-01931ff28900.png)
-下部の方（1004行目くらい）に、#c.ServerApp.use_redirect_file = True というコメントがあるので、このコメント#を外し、さらにFalseに変更します。
-![jupyterlab_config2](https://user-images.githubusercontent.com/61172338/154184792-72f04355-c4e1-439c-92a5-ef31300023c4.png)
-設定は以上です。
+コマンドにより、設定ファイル ~/.jupyter/jupyter_lab_config.py を作成し、テキストエディタで開きます。  
+![jupyterlab_config](https://user-images.githubusercontent.com/61172338/154184681-de7e3728-f688-4486-b763-01931ff28900.png)  
+下部の方（1004行目くらい）に、#c.ServerApp.use_redirect_file = True というコメントがあるので、このコメント#を外し、さらにFalseに変更します。  
+![jupyterlab_config2](https://user-images.githubusercontent.com/61172338/154184792-72f04355-c4e1-439c-92a5-ef31300023c4.png)  
+設定は以上です。  
 
 #### Jupyter Lab の起動
 ```
 jupyter lab
 ```
-WSLターミナル上でJupyter Labのサーバが立ち上がり、別途Windows側のWebブラウザが開いてJupyter Labの環境が表示されるはずです。
-![jupyterlab](https://user-images.githubusercontent.com/61172338/154189881-7d0583f5-8031-42b9-9182-03fcf9777024.png)
-Jupyter の利用を終了するには、Webブラウザを閉じただけだと、WSL上のサーバが起動し続けています（ですので、同じアドレスにアクセスすれば作業再開できます）。Jupyter上部タブ [FIle] - [Shut Down] とするか、または、ターミナル上で [Cntr + c] を押した後 [y] でJupyterサーバをシャットダウンできます。
+WSLターミナル上でJupyter Labのサーバが立ち上がり、別途Windows側のWebブラウザが開いてJupyter Labの環境が表示されるはずです。  
+![jupyterlab](https://user-images.githubusercontent.com/61172338/154189881-7d0583f5-8031-42b9-9182-03fcf9777024.png)  
+Jupyter の利用を終了するには、Webブラウザを閉じただけだと、WSL上のサーバが起動し続けています（ですので、同じアドレスにアクセスすれば作業再開できます）。Jupyter上部タブ [FIle] - [Shut Down] とするか、または、ターミナル上で [Cntr + c] を押した後 [y] でJupyterサーバをシャットダウンできます。  
 ![jupyter_interupt](https://user-images.githubusercontent.com/61172338/154426034-80a19311-ac31-4da0-a559-b4977ba61110.png)
 
 #### 外部スパコンでの Jupyter Lab の利用
