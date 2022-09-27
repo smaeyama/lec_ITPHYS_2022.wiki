@@ -33,15 +33,15 @@ PowerShellを「管理者として実行」します。
 ```
 wsl --install
 ```
-のコマンドでWSLがインストールされます。その後、メッセージに従いPCを再起動します。
-![wsl_install](https://user-images.githubusercontent.com/61172338/154174890-4cf707a8-1df8-43b9-b542-984ac824ca8c.png)
-※`wsl --install`コマンドは、Windows 10 バージョン 2004 以降 (ビルド 19041 以降) または Windows 11を使用していることが前提になります。
+のコマンドでWSLがインストールされます。その後、メッセージに従いPCを再起動します。  
+![wsl_install](https://user-images.githubusercontent.com/61172338/154174890-4cf707a8-1df8-43b9-b542-984ac824ca8c.png)  
+※`wsl --install`コマンドは、Windows 10 バージョン 2004 以降 (ビルド 19041 以降) または Windows 11を使用していることが前提になります。  
 ※PowerShellはデフォルトではバージョン5系が入っているかもしれません。`Get-Host`コマンドで確認できます。もし上記行程に不具合があるようなら最新のPowerShell 7をインストールして試してみてください。
 
-PCを再起動すると、自動的にWSL(Ubuntu)のターミナルが起動しているかもしれません。指示に従いユーザー名とパスワードを設定します。設定が完了したら`exit`で終了します。
-![ubuntu_first](https://user-images.githubusercontent.com/61172338/154175313-2416101f-ff59-4b3f-b094-41d9b41de355.png)
+PCを再起動すると、自動的にWSL(Ubuntu)のターミナルが起動しているかもしれません。指示に従いユーザー名とパスワードを設定します。設定が完了したら`exit`で終了します。  
+![ubuntu_first](https://user-images.githubusercontent.com/61172338/154175313-2416101f-ff59-4b3f-b094-41d9b41de355.png)  
 
-以降、WSLを起動するには、WindowsのUbuntuというアプリを起動してください。
+以降、WSLを起動するには、WindowsのUbuntuというアプリを起動してください。  
 ![ubuntu2](https://user-images.githubusercontent.com/61172338/154175952-2a55508a-4497-48fe-a7b2-d543a9466519.png)
 
 #### ターミナルの設定（正確にはWindowsコンソールの設定）
