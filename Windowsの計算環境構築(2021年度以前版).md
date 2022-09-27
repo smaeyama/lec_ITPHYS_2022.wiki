@@ -71,13 +71,13 @@ sudo apt upgrade   # 更新プログラムのインストール（途中、Do yo
 ```
 sudo apt install build-essential gnuplot wget
 ```
-適切にインストールされていれば、$ which gnuplot などとコマンドの場所を確認すると、 /usr/bin/gnuplot と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
+適切にインストールされていれば、`which gnuplot`などとコマンドの場所を確認すると、 /usr/bin/gnuplot と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
 ![apt03](https://user-images.githubusercontent.com/61172338/78208651-d64b2780-74df-11ea-9cf8-e5f2d1544e22.jpg)
 
 
 
 ## ４．Python環境構築１（Miniconda3のインストール）
-https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、P研クラスタや外部スパコンでも環境構築が応用できるように、ホームディレクトリ以下にインストールする。
+https://docs.conda.io/en/latest/  ホームページからもダウンロードできるが、WSL上では wget コマンドでダウンロードしてくる方が手っ取り早い。また、ローカルPCのみならず、外部スパコンなどでも環境構築が応用できるように、ホームディレクトリ以下にインストールする。
 ```
 cd           # ホームディレクトリに移動
 mkdir mylib  # ホームディレクトリ下に mylib/ という各種ソフトウェアインストール用の場所を確保。
@@ -105,11 +105,11 @@ conda コマンドの使い方は付属のヘルプ conda -h や conda create -h
 
 | コマンド | 説明 |
 | --- | --- |
-| $ conda info -e | 全仮想環境名を表示。|
-| $ conda create -n (仮想環境名) (パッケージ名)  | 指定パッケージをインストールした新規仮想環境を作成。|
-| $ conda remove -n (仮想環境名) --all | 仮想環境を丸ごと削除。|
-| $ conda activate (仮想環境名)  | 指定仮想環境を有効化。|
-| $ conda deactivate | 仮想環境を無効化。(base) に戻る。|
+| conda info -e | 全仮想環境名を表示。|
+| conda create -n (仮想環境名) (パッケージ名)  | 指定パッケージをインストールした新規仮想環境を作成。|
+| conda remove -n (仮想環境名) --all | 仮想環境を丸ごと削除。|
+| conda activate (仮想環境名)  | 指定仮想環境を有効化。|
+| conda deactivate | 仮想環境を無効化。(base) に戻る。|
 
 以下では仮想環境 (pken) を作成して、そこに jupyterlab, numpy, scipy, matplotlib を追加する。
 ```
