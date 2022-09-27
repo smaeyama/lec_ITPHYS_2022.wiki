@@ -28,43 +28,31 @@
 
 
 
-## 目次
- 1. WSLのインストール
- 2. MobaXtermのインストール
- 3. Fortranなどの環境構築（apt コマンド）
- 4. Python環境構築１（Miniconda3のインストール）
- 5. Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）
- 6. Python環境構築３（Jupyter Labの動作確認）
- 7. （必要に応じて）ParaView環境構築
- 8. （必要に応じて）LaTeX環境構築
- 9. （必要に応じて）Spack環境構築
-
-
 ## １．WSLのインストール
 ※以下は、2021年度以前の古いWSLのインストール方法です（バージョンもWSL2ではなく、WSL1）。うまくいかない場合は、Microsoftのガイドに従った方が良いかもしれません。[WSLのインストール](https://learn.microsoft.com/ja-jp/windows/wsl/install)
 
-[コントロールパネル] - [プログラム] - [プログラムと機能] - [Windowsの機能の有効化または無効化] ダイアログを開き、[Linux用Windowsサブシステム] にチェックを入れてOK。PCを再起動する。
-![wsl01a](https://user-images.githubusercontent.com/61172338/114126682-e340f900-9933-11eb-88d0-a34d72e7f33f.png)  
-Microsoft Storeを起動し、検索ボックスに「WSL」と入力して、検索結果から「Ubuntu」を選択する。
-![wsl02](https://user-images.githubusercontent.com/61172338/78208529-91bf8c00-74df-11ea-9076-0a2710e34d63.jpg)  
-[入手]から[インストール]し、[起動]する。初期設定としてユーザー名とパスワードを設定する。
-![wsl03](https://user-images.githubusercontent.com/61172338/78208538-94ba7c80-74df-11ea-9b82-af091d7d86f5.jpg)  
-これでWSLの準備は完了。exitで終了する。
+[コントロールパネル] - [プログラム] - [プログラムと機能] - [Windowsの機能の有効化または無効化] ダイアログを開き、[Linux用Windowsサブシステム] にチェックを入れてOK。PCを再起動する。  
+![wsl01a](https://user-images.githubusercontent.com/61172338/114126682-e340f900-9933-11eb-88d0-a34d72e7f33f.png)    
+Microsoft Storeを起動し、検索ボックスに「WSL」と入力して、検索結果から「Ubuntu」を選択する。  
+![wsl02](https://user-images.githubusercontent.com/61172338/78208529-91bf8c00-74df-11ea-9076-0a2710e34d63.jpg)    
+[入手]から[インストール]し、[起動]する。初期設定としてユーザー名とパスワードを設定する。  
+![wsl03](https://user-images.githubusercontent.com/61172338/78208538-94ba7c80-74df-11ea-9b82-af091d7d86f5.jpg)    
+これでWSLの準備は完了。exitで終了する。  
 
 
 ## ２．MobaXtermのインストール
-https://mobaxterm.mobatek.net/  ホームページから、[Download] - [Home eddition (free)] - [MobaXterm Home Edition (Portable edition)]をダウンロード。Zipファイルを展開し、MobaXterm_Personal_(バージョン番号).exeを起動。
-![moba01](https://user-images.githubusercontent.com/61172338/78208559-a1d76b80-74df-11ea-80df-de9c77fd4891.jpg)  
-この時点で、[User sessions]内の[WSL Ubuntu]をクリックすると、WSLによるLinux環境が利用できる。
+https://mobaxterm.mobatek.net/  ホームページから、[Download] - [Home eddition (free)] - [MobaXterm Home Edition (Portable edition)]をダウンロード。Zipファイルを展開し、MobaXterm_Personal_(バージョン番号).exeを起動。  
+![moba01](https://user-images.githubusercontent.com/61172338/78208559-a1d76b80-74df-11ea-80df-de9c77fd4891.jpg)    
+この時点で、[User sessions]内の[WSL Ubuntu]をクリックすると、WSLによるLinux環境が利用できる。  
 
-★重要★
-WSL固有のコマンドとして、[explorer.exe] がある。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝する。使い方は、
+#### explorer.exe
+WSL固有のコマンドとして、`explorer.exe` がある。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝する。使い方は、
 ~~~
 $ explorer.exe （ディレクトリ名）
 ~~~
 ![moba02](https://user-images.githubusercontent.com/61172338/78208573-ac920080-74df-11ea-8732-68694284d057.jpg)  
-また、Windowsから見ると、WSLのホームディレクトリは \\\\wsl$\Ubuntu\home\（ユーザー名）となる。
-逆に、WSLから見ると、Windowsファイルシステムは /mnt/ 以下に見える。例えば、Cドライブは /mnt/c/ 。
+また、Windowsから見ると、WSLのホームディレクトリは `\\\\wsl$\Ubuntu\home\（ユーザー名）`となる。
+逆に、WSLから見ると、Windowsファイルシステムは `/mnt/` 以下に見える。例えば、Cドライブは `/mnt/c/` 。
 
 
 
