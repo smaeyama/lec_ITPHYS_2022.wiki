@@ -142,9 +142,9 @@ plt.show()
 ![python_plot](https://user-images.githubusercontent.com/61172338/154180543-e1eeb01b-397a-4af5-aa05-ca8f97e83dba.png)
 
 #### 自動 activate
-シェル環境設定ファイル ~/.bashrc の末尾に `conda activate pken` と書き足し保存しておくと、ターミナルを起動する際に自動的に仮想環境(pken)を有効化してくれる。  
+シェル環境設定ファイル \~/.bashrc の末尾に `conda activate pken` と書き足し保存しておくと、ターミナルを起動する際に自動的に仮想環境(pken)を有効化してくれる。  
 ![bashrc](https://user-images.githubusercontent.com/61172338/154182326-d1800b22-bfeb-4e4e-8084-93775f2aa196.png)  
-※~/.bashrcの書き換えに不安がある人は、ターミナルを起動する度に手動で`conda activate pken`と毎回打ち込んで、手動で仮想環境 (pken) を有効化してもよい。
+※\~/.bashrcの書き換えに不安がある人は、ターミナルを起動する度に手動で`conda activate pken`と毎回打ち込んで、手動で仮想環境 (pken) を有効化してもよい。
 
 #### 追加パッケージのインストール
 さらに、パッケージを追加する場合は、大概は
