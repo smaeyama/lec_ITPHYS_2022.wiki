@@ -157,7 +157,7 @@ Jupyter Lab はWebブラウザ上で動作するPythonの対話型実行環境�
 - ある程度解析コードが定型化してきたら、大量処理をするのはノートブック( .ipynbファイル)ではなく、スクリプト( .pyファイル)の方が便利。
 →【対応策】一時的な対話的処理や解析コード開発段階はJupyter Labのノートブックを利用し、必要に応じてスクリプト化。コマンドライン上で、`jupyter nbconvert --to python (ノートブック名).ipynb`
 
-起動方法：
+#### Jupyter Lab の起動  
 通常、`jupyter lab` と打ち込むとWebブラウザが起動し、Jupyter Lab の環境が表示されるのですが、今回のMobaXterm+WSL環境中では、jupyterlabはWSL(Unix環境)上にインストールされているのに、WebブラウザはWindows上にあるために、そのままではうまくいきません。
 ~~~
 jupyter lab --no-browser
