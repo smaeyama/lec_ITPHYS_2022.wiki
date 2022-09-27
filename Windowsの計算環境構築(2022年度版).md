@@ -101,19 +101,19 @@ chmod +x Miniconda3-latest-Linux-x86_64.sh    # インストーラに実行権�
 conda config --add channels conda-forge
 conda config --remove channels defaults
 ```
-適切に設定できたかは`conda config --get channels`で確認できる。
-![conda_channels](https://user-images.githubusercontent.com/61172338/154179307-579b97f9-f5ee-47fa-b7e3-c1bae2e6c8f6.png)
-さらに、conda本体と、既存パッケージのアップデートを行っておく。
+適切に設定できたかは`conda config --get channels`で確認できる。  
+![conda_channels](https://user-images.githubusercontent.com/61172338/154179307-579b97f9-f5ee-47fa-b7e3-c1bae2e6c8f6.png)  
+さらに、conda本体と、既存パッケージのアップデートを行っておく。  
 ```
 conda update conda
 conda update --all
 ```
 
 
-## ４．Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）
-Miniconda3はAnaconda3の最小パッケージ群なので、必要なパッケージを conda コマンドにより追加する。ただし、Pythonの環境設定は依存関係が複雑でこじれると厄介なので、いつでもきれいにできるように仮想環境を作成してその中で開発環境を構築する。
+## ４．Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）  
+Miniconda3はAnaconda3の最小パッケージ群なので、必要なパッケージを conda コマンドにより追加する。ただし、Pythonの環境設定は依存関係が複雑でこじれると厄介なので、いつでもきれいにできるように仮想環境を作成してその中で開発環境を構築する。  
 
-conda コマンドの使い方は付属のヘルプ conda -h や conda create -h などをみれば詳しい。仮想環境周りの典型的なコマンドをいくつか載せておく。
+conda コマンドの使い方は付属のヘルプ conda -h や conda create -h などをみれば詳しい。仮想環境周りの典型的なコマンドをいくつか載せておく。  
 
 | コマンド | 説明 |
 | --- | --- |
