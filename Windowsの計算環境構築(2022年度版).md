@@ -190,7 +190,7 @@ Jupyter の利用を終了するには、Webブラウザを閉じただけだと
 
 
 
-## ５．（必要に応じて）LaTeX環境構築
+## ６．（必要に応じて）LaTeX環境構築
 WSL上でもLaTeXを使いたい場合は以下の設定を行います。常にWindows側でしかTeX文書を編集しない場合はインストール不要。
 ~~~
 sudo apt install texlive-lang-cjk   # 中日韓語版TeX Live → platex, dvipdfm コマンドが使えるようになる。
