@@ -51,12 +51,12 @@ WSL固有のコマンドとして、`explorer.exe` がある。これは、WSL�
 $ explorer.exe （ディレクトリ名）
 ~~~
 ![moba02](https://user-images.githubusercontent.com/61172338/78208573-ac920080-74df-11ea-8732-68694284d057.jpg)  
-また、Windowsから見ると、WSLのホームディレクトリは `\\\\wsl$\Ubuntu\home\（ユーザー名）`となる。
+Windowsから見ると、WSLのホームディレクトリは `\\\\wsl$\Ubuntu\home\（ユーザー名）`となる。
 逆に、WSLから見ると、Windowsファイルシステムは `/mnt/` 以下に見える。例えば、Cドライブは `/mnt/c/` 。
 
 
 
-## ３．Fortranなどの環境構築（apt コマンド）
+## ３．Cコンパイラなどの環境構築（apt コマンド）
 MobaXterm の WSL Ubuntu を起動し、ターミナル上でパッケージのアップデート・インストールを行う。root権限で実行する必要があるので "sudo" を apt コマンドの前につける。apt コマンドは、Debian系Linuxのパッケージ管理用コマンドで、パッケージ間の依存性解決・ダウンロード・インストールを自動で行ってくれる。
 ※apt がうまく動作しない場合、セキュリティソフトの設定の問題の場合がある。セキュリティソフトを最新にアップデートする、MobaXtermを例外に加えるなどの対処を試してみる。
 ~~~
@@ -64,13 +64,13 @@ $ sudo apt update    # 更新プログラムの確認（途中、WSLのパスワ
 $ sudo apt upgrade   # 更新プログラムのインストール（途中、Do you want to continue?には y と答える）
 ~~~
 ![apt01](https://user-images.githubusercontent.com/61172338/78208616-c6334800-74df-11ea-9a3a-1cd13ee774fe.jpg)  
-さらに、途中 Restart services during package upgrades without asking? と聞かれる。どちらでもよいが、ひとまず yes で進む。
-![apt02](https://user-images.githubusercontent.com/61172338/78208626-cb909280-74df-11ea-99fa-1ca38ab61d30.jpg)  
-これで、既存パッケージ群のアップデート完了。次に、gfortran, gnuplot, make, imagemagick, wget をインストールする。
+さらに、途中 Restart services during package upgrades without asking? と聞かれる。どちらでもよいが、ひとまず yes で進む。  
+![apt02](https://user-images.githubusercontent.com/61172338/78208626-cb909280-74df-11ea-99fa-1ca38ab61d30.jpg)    
+これで、既存パッケージ群のアップデート完了。次に、build-essential, gnuplot, wget をインストールする。  
 ~~~
-$ sudo apt install gfortran gnuplot make imagemagick wget
+$ sudo apt install build-essential gnuplot wget
 ~~~
-適切にインストールされていれば、$ which gfortran などとコマンドの場所を確認すると、 /usr/bin/gfortran と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
+適切にインストールされていれば、$ which gnuplot などとコマンドの場所を確認すると、 /usr/bin/gnuplot と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
 ![apt03](https://user-images.githubusercontent.com/61172338/78208651-d64b2780-74df-11ea-9cf8-e5f2d1544e22.jpg)
 
 
