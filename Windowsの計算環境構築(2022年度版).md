@@ -26,33 +26,33 @@
 
 
 ## １．WSLのインストール
-PowerShellを「管理者として実行」します。
+PowerShellを「管理者として実行」する。
 ![powershell_admin](https://user-images.githubusercontent.com/61172338/154175887-e10be458-eb37-40f6-a867-62c24922e033.png)
 
 続いて、
 ```
 wsl --install
 ```
-のコマンドでWSLがインストールされます。その後、メッセージに従いPCを再起動します。  
+のコマンドでWSLがインストールされる。その後、メッセージに従いPCを再起動する。  
 ![wsl_install](https://user-images.githubusercontent.com/61172338/154174890-4cf707a8-1df8-43b9-b542-984ac824ca8c.png)  
-※`wsl --install`コマンドは、Windows 10 バージョン 2004 以降 (ビルド 19041 以降) または Windows 11を使用していることが前提になります。  
-※PowerShellはデフォルトではバージョン5系が入っているかもしれません。`Get-Host`コマンドで確認できます。もし上記行程に不具合があるようなら最新のPowerShell 7をインストールして試してみてください。
+※`wsl --install`コマンドは、Windows 10 バージョン 2004 以降 (ビルド 19041 以降) または Windows 11を使用していることが前提。  
+※PowerShellはデフォルトではバージョン5系が入っているかもしれない。`Get-Host`コマンドで確認できる。もし上記行程に不具合があるようなら最新のPowerShell 7をインストールして試してみる。
 
-PCを再起動すると、自動的にWSL(Ubuntu)のターミナルが起動しているかもしれません。指示に従いユーザー名とパスワードを設定します。設定が完了したら`exit`で終了します。(画像のユーザー名pkenはあくまで例です。各自好きなユーザー名にしてください)  
+PCを再起動すると、自動的にWSL(Ubuntu)のターミナルが起動しているかもしれない。指示に従いユーザー名とパスワードを設定する。設定が完了したら`exit`で終了。(画像のユーザー名pkenはあくまで例です。各自好きなユーザー名にしてください)  
 ![ubuntu_first](https://user-images.githubusercontent.com/61172338/154175313-2416101f-ff59-4b3f-b094-41d9b41de355.png)  
 
-以降、WSLを起動するには、WindowsのUbuntuというアプリを起動してください。  
+以降、WSLを起動するには、WindowsのUbuntuというアプリを起動する。  
 ![ubuntu2](https://user-images.githubusercontent.com/61172338/154175952-2a55508a-4497-48fe-a7b2-d543a9466519.png)
 
 #### ターミナルの設定（正確にはWindowsコンソールの設定）  
-WSLを起動すると、デフォルトではWindowsコンソールというターミナルで開きます。Windowsコンソールはそのままではコピー＆ペーストができません。有効にするには、[タイトルバーを右クリック] - [プロパティ] と進み、[オプション] - [Ctrl+Shift+C/Vでコピー/貼り付けとして使用する] にチェックを入れます。  
+WSLを起動すると、デフォルトではWindowsコンソールというターミナルで開く。Windowsコンソールはそのままではコピー＆ペーストができない。有効にするには、[タイトルバーを右クリック] - [プロパティ] と進み、[オプション] - [Ctrl+Shift+C/Vでコピー/貼り付けとして使用する] にチェックを入れる。  
 ![copy_paste_on_wsl1](https://user-images.githubusercontent.com/61172338/154176206-4b04b6a0-37d5-44c1-86fe-c971ccdf873a.png)  
 ![copy_paste_on_wsl2](https://user-images.githubusercontent.com/61172338/154176400-c15f2cab-828f-4798-909c-16e9b3344915.png)  
-※Windows 11であれば、既定のターミナルをWindows Terminalに変更することもできます。コピー＆ペーストもできます。代わりに、ホームディレクトリの設定をし直す必要があるでしょう。  
-※VS Codeも使いこなすと便利（後述するJupyterの動作がサポートされているので、Webブラウザ不要でVS Codeに一本化できる）ですが、これはこれでいろいろ設定が必要です。  
+※Windows 11であれば、既定のターミナルをWindows Terminalに変更することもできる。コピー＆ペーストも可能。代わりに、ホームディレクトリの設定をし直す必要があるだろう。  
+※VS Codeも使いこなすと便利（後述するJupyterの動作がサポートされているので、Webブラウザ不要でVS Codeに一本化できる）だが、これはこれでいろいろ設定が必要。  
 
 #### explorer.exe
-WSL固有のコマンドとして、`explorer.exe` があります。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝します。使い方は、
+WSL固有のコマンドとして、`explorer.exe` がある。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝する。使い方は、
 ```
 explorer.exe （ディレクトリ名）
 ```
@@ -130,7 +130,7 @@ conda activate pken    # (pken) を有効化。
 ```
 ![conda_activate](https://user-images.githubusercontent.com/61172338/154180176-2740195d-05e9-4840-8489-716f106109b4.png)
 
-仮想環境 (pken) を有効化すると、プロンプトの前の表示が (base) から (pken) に変わる。さらに、numpyを使った計算やmatplotlibで描画できるか試してみよう。`python`を起動して、以下の簡単なスクリプトを入力してみる。
+仮想環境 (pken) を有効化すると、プロンプトの前の表示が (base) から (pken) に変わる。さらに、numpyを使った計算やmatplotlibで描画できるか試してみよう。`python`を起動して、以下の簡単なスクリプトを入力してみる。  
 ```
 import matplotlib.pyplot as plt
 import numpy as np
@@ -142,8 +142,9 @@ plt.show()
 ![python_plot](https://user-images.githubusercontent.com/61172338/154180543-e1eeb01b-397a-4af5-aa05-ca8f97e83dba.png)
 
 #### 自動 activate
-ターミナルを起動する度に手動で仮想環境 (pken) を有効化するのが面倒な人は、シェル環境設定ファイル ~/.bashrc の末尾に `conda activate pken` と書き足し、保存しておく。
-![bashrc](https://user-images.githubusercontent.com/61172338/154182326-d1800b22-bfeb-4e4e-8084-93775f2aa196.png)
+シェル環境設定ファイル ~/.bashrc の末尾に `conda activate pken` と書き足し保存しておくと、ターミナルを起動する際に自動的に仮想環境(pken)を有効化してくれる。  
+![bashrc](https://user-images.githubusercontent.com/61172338/154182326-d1800b22-bfeb-4e4e-8084-93775f2aa196.png)  
+※もちろん、ターミナルを起動する度に手動で`conda activate pken`と毎回打ち込んで、手動で仮想環境 (pken) を有効化してもよい。
 
 #### 追加パッケージのインストール
 さらに、パッケージを追加する場合は、大概は
