@@ -11,19 +11,18 @@
     - Windows Subsystem for Linux (略称：WSL。Windows上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。GUI表示に必要なX serverなども自動で連動してくれる。)
 - ターミナルからWSLにインストールするソフトウェア
     - Cコンパイラ
-    - gnuplot    # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
-    - wget       # Webコンテンツダウンローダ
+    - gnuplot # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
+    - wget # Webコンテンツダウンローダ
     - Miniconda3 # Python環境
+    - （必要に応じて）texlive # LaTeX環境
 
 ## 目次
  1. WSLのインストール
- 2. Fortranなどの環境構築（apt コマンド）
+ 2. Cコンパイラなどの環境構築（apt コマンド）
  3. Python環境構築１（Miniconda3のインストール）
  4. Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）
  5. Python環境構築３（Jupyter Labの動作確認）
- 6. （必要に応じて）ParaView環境構築
- 7. （必要に応じて）LaTeX環境構築
- 8. （必要に応じて）Spack環境構築
+ 6. （必要に応じて）LaTeX環境構築
 
 
 ## １．WSLのインストール
