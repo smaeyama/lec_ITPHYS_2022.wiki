@@ -19,30 +19,13 @@
 
 ## 目次
  1. WSLのインストール
- 2. Cコンパイラなどの環境構築（apt コマンド）
- 3. Python環境構築１（Miniconda3のインストール）
- 4. Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）
- 5. Python環境構築３（Jupyter Labの動作確認）
- 6. （必要に応じて）LaTeX環境構築
+ 2. MobaXtermのインストール
+ 3. Cコンパイラなどの環境構築（apt コマンド）
+ 4. Python環境構築１（Miniconda3のインストール）
+ 5. Python環境構築２（conda コマンドによる仮想環境作成、追加パッケージのインストール）
+ 6. Python環境構築３（Jupyter Labの動作確認）
+ 7. （必要に応じて）LaTeX環境構築
 
-Windows上での開発環境の構築についてです。2021年度向けに少し整理しなおしました。
-
-目標としては、MobaXtermをターミナルとし、P研クラスタや外部スパコンなどではSSHログインして利用、ローカルPC上ではWSLを利用することで、外部でもローカルでも変わらないUnix/Linux環境を構築する。
-
-- Windows上でインストールするソフトウェア
-    - MobaXterm（Windows上で動作する X server / SSH cliant / ターミナル）
-    - Windows Subsystem for Linux (略称：WSL。Windows10上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。)
-- ターミナルからWSLにインストールするソフトウェア（必須）
-    - gfortran # Fortran コンパイラ
-    - gnuplot # グラフ描画ソフト。PythonでMatplotlibを使ってもよい。
-    - make # Makefileによるプログラムのコンパイル
-    - imagemagick # 画像変換・動画作成ツール
-    - wget # Webコンテンツダウンローダ
-    - Miniconda3 # Python環境
-- 必要に応じて追加するソフトウェア
-    - ParaView # 3次元可視化ソフトウェア
-    - TexLive # TeX文書, PDF作成
-    - Spack # 高性能計算向けソフトウェアパッケージ管理システム
 
 
 ## 目次
@@ -58,7 +41,7 @@ Windows上での開発環境の構築についてです。2021年度向けに少
 
 
 ## １．WSLのインストール
-（※以下では、比較的簡単なWSLの設定方法を説明します。機能をフルに引き出そうと思うとWSL2を利用する方が良いのですが、設定がややこしい、最新のOSのみ対応など、条件が多いので割愛します。WSL2を使ってみたい人は自己責任でリンク先を参照。[Windows 10 用 Windows Subsystem for Linux のインストール ガイド](https://docs.microsoft.com/ja-jp/windows/wsl/install-win10#manual-installation-steps)）
+※以下は、2021年度以前の古いWSLのインストール方法です（バージョンもWSL2ではなく、WSL1）。うまくいかない場合は、Microsoftのガイドに従った方が良いかもしれません。[WSLのインストール](https://learn.microsoft.com/ja-jp/windows/wsl/install)
 
 [コントロールパネル] - [プログラム] - [プログラムと機能] - [Windowsの機能の有効化または無効化] ダイアログを開き、[Linux用Windowsサブシステム] にチェックを入れてOK。PCを再起動する。
 ![wsl01a](https://user-images.githubusercontent.com/61172338/114126682-e340f900-9933-11eb-88d0-a34d72e7f33f.png)  
