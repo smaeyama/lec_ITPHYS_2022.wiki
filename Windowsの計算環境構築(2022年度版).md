@@ -10,7 +10,7 @@
 - Windows上でインストールするソフトウェア
     - Windows Subsystem for Linux (略称：WSL。Windows上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。GUI表示に必要なX serverなども自動で連動してくれる。)
 - ターミナルからWSLにインストールするソフトウェア
-    - Cコンパイラ
+    - build-essential # Cコンパイラ等
     - gnuplot # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
     - wget # Webコンテンツダウンローダ
     - Miniconda3 # Python環境
@@ -62,17 +62,17 @@ Windowsから見ると、WSLのホームディレクトリのパスは `\\wsl.lo
 
 
 
-## ２．Fortranなどの環境構築（apt コマンド）
-WSLを起動し、ターミナル上でパッケージのアップデート・インストールを行う。root権限で実行する必要があるので "sudo" を apt コマンドの前につける。apt コマンドは、Debian系Linuxのパッケージ管理用コマンドで、パッケージ間の依存性解決・ダウンロード・インストールを自動で行ってくれる。
-※apt がうまく動作しない場合、セキュリティソフトの設定の問題の場合がある。セキュリティソフトを最新にアップデートするなどの対処を試してみる。
+## ２．Cコンパイラなどの環境構築（apt コマンド）
+WSLを起動し、ターミナル上でパッケージのアップデート・インストールを行う。root権限で実行する必要があるので "sudo" を apt コマンドの前につける。apt コマンドは、Debian系Linuxのパッケージ管理用コマンドで、パッケージ間の依存性解決・ダウンロード・インストールを自動で行ってくれる。  
+※apt がうまく動作しない場合、セキュリティソフトの設定の問題の場合がある。セキュリティソフトを最新にアップデートするなどの対処を試してみる。  
 ```
 sudo apt update    # 更新プログラムの確認（途中、WSLのパスワードを聞かれる）
 sudo apt upgrade   # 更新プログラムのインストール（途中、Do you want to continue?には y と答える）
 ```
-![apt_upgrade](https://user-images.githubusercontent.com/61172338/154177258-178a9695-5e3e-4a4b-9446-37dd80606c4c.png)
-これで、既存パッケージ群のアップデート完了。次に、gfortran, gnuplot, make, imagemagick, wget をインストールする。
+![apt_upgrade](https://user-images.githubusercontent.com/61172338/154177258-178a9695-5e3e-4a4b-9446-37dd80606c4c.png)  
+これで、既存パッケージ群のアップデート完了。次に、build-essential, gnuplot, wget をインストールする。
 ```
-sudo apt install gfortran gnuplot make imagemagick wget
+sudo apt install build-essential gnuplot wget
 ```
 適切にインストールされていれば、`which gfortran` などとコマンドの場所を確認すると、 /usr/bin/gfortran と返答が返ってくる。また、gnuplotを起動して plot x など入力し、ちゃんと描画できるか確認しておく。
 ![gnuplot](https://user-images.githubusercontent.com/61172338/154177349-6503790e-c10a-4a2b-9bd0-a0d4316d41df.png)
