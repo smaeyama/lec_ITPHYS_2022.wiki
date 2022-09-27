@@ -141,8 +141,6 @@ conda intall (パッケージ名)
 でよいが、デフォルトの配布先以外（conda-forge など）からでないとインストールできないパッケージもたまにある。`conda install -c conda-forge (パッケージ名)`
 また、Anaconda Cloud  https://anaconda.org/  でパッケージ名を検索すれば、インストール方法が出てくる。
 
-ちなみに、ターミナルを起動する度に手動で仮想環境 (pken) を有効化するのが面倒な人は、シェル環境設定ファイル ~/.bashrc の末尾に "conda activate pken" と書き足しておくとよい。
-
 
 
 ## ６．Python環境構築３（Jupyter Labの動作確認）
@@ -156,37 +154,20 @@ Jupyter Lab はWebブラウザ上で動作するPythonの対話型実行環境�
 - 試行錯誤の経過を覚えているので、消したつもりの変数が残ったまま作業していたりする。後になって、コードを動かし直したら、変数が定義されてなかったり。
 →【対応策】たまにコード全体を再実行して検証。再起動またはメニューバーの [Kernel] - [Restart Kernel] を利用。
 - ある程度解析コードが定型化してきたら、大量処理をするのはノートブック( .ipynbファイル)ではなく、スクリプト( .pyファイル)の方が便利。
-→【対応策】一時的な対話的処理や解析コード開発段階はJupyter Labのノートブックを利用し、必要に応じてスクリプト化。コマンドライン上で、`$ jupyter nbconvert --to python (ノートブック名).ipynb`
+→【対応策】一時的な対話的処理や解析コード開発段階はJupyter Labのノートブックを利用し、必要に応じてスクリプト化。コマンドライン上で、`jupyter nbconvert --to python (ノートブック名).ipynb`
 
 起動方法：
-通常、`$ jupyter lab` と打ち込むとWebブラウザが起動し、Jupyter Lab の環境が表示されるのですが、今回のMobaXterm+WSL環境中では、jupyterlabはWSL(Unix環境)上にインストールされているのに、WebブラウザはWindows上にあるために、そのままではうまくいきません。
+通常、`jupyter lab` と打ち込むとWebブラウザが起動し、Jupyter Lab の環境が表示されるのですが、今回のMobaXterm+WSL環境中では、jupyterlabはWSL(Unix環境)上にインストールされているのに、WebブラウザはWindows上にあるために、そのままではうまくいきません。
 ~~~
-$ jupyter lab --no-browser
+jupyter lab --no-browser
 ~~~
 ![jl01](https://user-images.githubusercontent.com/61172338/78209496-24f9c100-74e2-11ea-8ea4-34860f3262af.png)  
 でWSL上のJupyter Labを起動し、別途開いておいたWebブラウザで、表示されるアドレスにアクセスすることで、Jupyter Lab の環境が表示されます。若干面倒ですが、外部スパコン上で Jupyter Lab を使う場合も似たような状況（むしろさらにIPアドレスやポートの設定が加わる）なので割り切りましょう。  
 ![jl02](https://user-images.githubusercontent.com/61172338/78209512-2d51fc00-74e2-11ea-8a5b-8e507cc1966c.png)  
-※ちなみに、前山のテストした範囲では、以下の2ステップの設定で`$ jl` のコマンド入力のみで Jupyter Lab 環境が表示できるようになりました。興味があればお試しください。
-(i) Jupyter Lab起動時のトークンを指定。Jupyter環境設定ファイル ~/.jupyter/jupyter_notebook_config.py を開いて362行目辺り、
-~~~
-c.NotebookApp.token = '8f53...4a9bのような任意のトークン'
-~~~
-(ii) 以下のエイリアスをシェル環境設定ファイル ~/.bashrc の末尾に追加。
-~~~
-alias jl='/mnt/c/Program\ Files/Mozilla\ Firefox/firefox.exe -url="localhost:8888/?token=8f53...4a9b" ; jupyter lab --notebook-dir=~/ --no-browser'
-~~~
-意味は、jlというコマンドを定義。「CドライブにあるWebブラウザ firefox.exe をアドレス指定"localhost:8888/?token=8f53...4a9b"で起動。それが終わったら、 jupyter lab をホームディレクトリ ~/ の下でブラウザ立ち上げ無しで起動。」
 
 
-
-## ７．（必要に応じて）ParaView環境構築
-https://www.paraview.org/  からWSLにダウンロード・インストールで出来ると思いますが、WSL上でのParaView利用はまだ試していません。やってみた人、情報求む。
-※少なくとも、WindowsからWSL内のファイルにアクセスしたり、逆にWSLからWindows上のファイルにアクセスしたりすると遅くなるので、Windows用Paraviewをインストールして使う場合は、ファイルもWindows側に置いてからアクセスするようにする。
-
-
-
-## ８．（必要に応じて）LaTeX環境構築
-WSL上でもLaTeXを使いたい場合（GKVコードのfig_stdoutとか）。常にWindows側でしかTeX文書を編集しない場合はインストール不要。
+## ７．（必要に応じて）LaTeX環境構築
+WSL上でもLaTeXを使いたい場合は以下の設定を行う。常にWindows側でしかTeX文書を編集しない場合はインストール不要。
 ~~~
 sudo apt install texlive-lang-cjk   # 中日韓語版TeX Live → platex, dvipdfm コマンドが使えるようになる。
 sudo apt install texlive-fonts-recommended texlive-fonts-extra    # TeX 用拡張フォント
@@ -195,17 +176,10 @@ sudo apt install evince    # PDFビューア（もしWSL上になければ）
 
 
 
-## ９．（必要に応じて）Spack環境構築
-SpackはLawrence Livermore National Laboratoryで開発されているスパコン向けのパッケージ管理ツールで、各自のローカル環境下に様々な数値計算用パッケージをインストールして使用することができます。基本的にすべてソースからbuildするようなので、ちょっと時間はかかります。並列計算周りは Spack に一本化すると、以下のローカルのspackディレクトリを削除するだけで完全消去可能なので、環境が汚れなくてよさそう。
-[https://spack.readthedocs.io/en/latest/](https://spack.readthedocs.io/en/latest/)  
-※少し試してみた限り、環境によってコンパイルが中断されてしまったり、まだ使い方には癖がありそうなので、そのうち別のIssueにまとめたいと思います。
 
-
-
-
-### 蛇足
+## 蛇足
 ※MobaXterm+WSL環境構築の動機
 MobaXtermだけでもLinux環境をエミュレートできるが、その実態はCygwin同様Windows向けにコンパイルされたバイナリベースで構築されているので、Linuxのバイナリ実行ファイルを他からダウンロードしてきてネイティブ実行することはできない。例えば、Python環境としてMinicondaを利用するには、Windows版Minicondaをインストールする必要があり、しかもMobaXtermからWindows版Minicondaへのパスを通すだけではだめでいろいろ設定がいる模様。前山はスタックしてしまいました。というか、ローカルWindowsのためだけに特化した環境構築のあれこれで悩みたくない。
-→ MobaXterm+WSLは、外部でもローカルでも変わらないUnix/Linux環境を構築できるのがメリット。Windowsの中にWSLがあるというよりは、ネットワーク経由でWSLというLinux環境にログインしている感覚。
+→ MobaXterm+WSLは、ローカルでも外部スパコンでも変わらないUnix/Linux環境を構築できるのがメリット。Windowsの中にWSLがあるというよりは、ネットワーク経由でWSLというLinux環境にログインしている感覚。
 
 ※MobaXtermは単なるX Serverが使えるターミナルとしてしか利用しないので、Portable editionで十分だが、Installer editionでももちろん問題ない。
