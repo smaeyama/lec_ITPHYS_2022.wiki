@@ -181,7 +181,7 @@ sudo apt install evince    # PDFビューア（もしWSL上になければ）
 
 
 ## 蛇足
-※MobaXterm+WSL環境構築の動機
+※MobaXterm+WSL環境構築の動機  
 MobaXtermだけでもLinux環境をエミュレートできるが、その実態はCygwin同様Windows向けにコンパイルされたバイナリベースで構築されているので、Linuxのバイナリ実行ファイルを他からダウンロードしてきてネイティブ実行することはできない。例えば、Python環境としてMinicondaを利用するには、Windows版Minicondaをインストールする必要があり、しかもMobaXtermからWindows版Minicondaへのパスを通すだけではだめでいろいろ設定がいる模様。前山はスタックしてしまいました。というか、ローカルWindowsのためだけに特化した環境構築のあれこれで悩みたくない。
 → MobaXterm+WSLは、ローカルでも外部スパコンでも変わらないUnix/Linux環境を構築できるのがメリット。Windowsの中にWSLがあるというよりは、ネットワーク経由でWSLというLinux環境にログインしている感覚。
 
