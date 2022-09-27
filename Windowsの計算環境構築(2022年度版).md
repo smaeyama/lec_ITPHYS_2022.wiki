@@ -10,9 +10,9 @@
 - Windows上でインストールするソフトウェア
     - Windows Subsystem for Linux (略称：WSL。Windows上でLinuxのバイナリ実行ファイルをネイティブ実行できるようになる。GUI表示に必要なX serverなども自動で連動してくれる。)
 - ターミナルからWSLにインストールするソフトウェア
-    - Cコンパイラ # 
-    - gnuplot # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
-    - wget # Webコンテンツダウンローダ
+    - Cコンパイラ
+    - gnuplot    # グラフ描画ソフト（講義で説明する予定はないが、便利のため）
+    - wget       # Webコンテンツダウンローダ
     - Miniconda3 # Python環境
 
 ## 目次
