@@ -44,21 +44,21 @@ PCを再起動すると、自動的にWSL(Ubuntu)のターミナルが起動し�
 以降、WSLを起動するには、WindowsのUbuntuというアプリを起動してください。  
 ![ubuntu2](https://user-images.githubusercontent.com/61172338/154175952-2a55508a-4497-48fe-a7b2-d543a9466519.png)
 
-#### ターミナルの設定（正確にはWindowsコンソールの設定）
-WSLを起動すると、デフォルトではWindowsコンソールというターミナルで開きます。Windowsコンソールはそのままではコピー＆ペーストができません。有効にするには、[タイトルバーを右クリック] - [プロパティ] と進み、[オプション] - [Ctrl+Shift+C/Vでコピー/貼り付けとして使用する] にチェックを入れます。
-![copy_paste_on_wsl1](https://user-images.githubusercontent.com/61172338/154176206-4b04b6a0-37d5-44c1-86fe-c971ccdf873a.png)
-![copy_paste_on_wsl2](https://user-images.githubusercontent.com/61172338/154176400-c15f2cab-828f-4798-909c-16e9b3344915.png)
-※Windows 11であれば、既定のターミナルをWindows Terminalに変更することもできます。コピー＆ペーストもできます。代わりに、ホームディレクトリの設定をし直す必要があるでしょう。
-※VS Codeも使いこなすと便利（後述するJupyterの動作がサポートされているので、Webブラウザ不要でVS Codeに一本化できる）ですが、これはこれでいろいろ設定が必要です。
+#### ターミナルの設定（正確にはWindowsコンソールの設定）  
+WSLを起動すると、デフォルトではWindowsコンソールというターミナルで開きます。Windowsコンソールはそのままではコピー＆ペーストができません。有効にするには、[タイトルバーを右クリック] - [プロパティ] と進み、[オプション] - [Ctrl+Shift+C/Vでコピー/貼り付けとして使用する] にチェックを入れます。  
+![copy_paste_on_wsl1](https://user-images.githubusercontent.com/61172338/154176206-4b04b6a0-37d5-44c1-86fe-c971ccdf873a.png)  
+![copy_paste_on_wsl2](https://user-images.githubusercontent.com/61172338/154176400-c15f2cab-828f-4798-909c-16e9b3344915.png)  
+※Windows 11であれば、既定のターミナルをWindows Terminalに変更することもできます。コピー＆ペーストもできます。代わりに、ホームディレクトリの設定をし直す必要があるでしょう。  
+※VS Codeも使いこなすと便利（後述するJupyterの動作がサポートされているので、Webブラウザ不要でVS Codeに一本化できる）ですが、これはこれでいろいろ設定が必要です。  
 
 #### explorer.exe
-WSL固有のコマンドとして、explorer.exe がある。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝する。使い方は、
+WSL固有のコマンドとして、`explorer.exe` があります。これは、WSL上のディレクトリをWindowsのエクスプローラーで表示するもので、WSL上で開発したコードや出力データを手元に持ってくるときに重宝します。使い方は、
 ```
 explorer.exe （ディレクトリ名）
 ```
-![explorer](https://user-images.githubusercontent.com/61172338/154176825-9634a241-b821-44c2-9661-5a199c8eea42.png)
-Windowsから見ると、WSLのホームディレクトリのパスは \\wsl.localhost\Ubuntu\home\（ユーザー名）となる。
-逆に、WSLから見ると、Windowsファイルシステムは /mnt/ 以下に見える。例えば、Cドライブは /mnt/c/ 。
+![explorer](https://user-images.githubusercontent.com/61172338/154176825-9634a241-b821-44c2-9661-5a199c8eea42.png)  
+Windowsから見ると、WSLのホームディレクトリのパスは `\\wsl.localhost\Ubuntu\home\（ユーザー名）`となる。
+逆に、WSLから見ると、Windowsファイルシステムは `/mnt/` 以下に見える。例えば、Cドライブは `/mnt/c/` 。
 
 
 
