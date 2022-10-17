@@ -6,12 +6,12 @@ https://colab.research.google.com/ のサイトにアクセスすると、Google
 以下では、講義に関連した最低限の要素だけピックアップして説明します。
 
 ## 基本的な流れ
-  1. Googleドライブ に Google Colab アプリをインストール。
+  1. 【初回のみ】Googleドライブ に Google Colab アプリをインストール。
   2. 解析したいデータを Googleドライブ上にアップロードする。
   3. GoogleドライブからGoogle Colab を起動し、Googleドライブをマウントする。
   4. Googleドライブ上のデータにアクセスし、Python を用いて解析・グラフ描画を行う。
 
-## 1. Googleドライブ に Google Colab アプリをインストール。【初回のみ】
+## 1. 【初回のみ】Googleドライブ に Google Colab アプリをインストール。
 Googleドライブにログインし、[新規]->[その他]->[アプリを追加]と進み、  
 ![image](https://user-images.githubusercontent.com/61172338/196129575-50da9007-a31e-4e7d-89ce-e831d2f7bce6.png)  
 
