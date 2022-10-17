@@ -8,13 +8,29 @@ https://colab.research.google.com/ のサイトにアクセスすると、Google
 ## 基本的な流れ
   1. Googleドライブ に Google Colab アプリをインストール。
   2. 解析したいデータを Googleドライブ上にアップロードする。
-  3. Googleドライブからノートブックファイルを開く。
+  3. GoogleドライブからGoogle Colab を起動する。
   4. 
   4. Google Colab 上でデータにアクセスし、Python を用いて解析・グラフ描画を行う。
 
 ## 1. Googleドライブ に Google Colab アプリをインストール。【初回のみ】
-Googleドライブにログインし、[新規]->[その他]->[アプリを追加]と進み、
+Googleドライブにログインし、[新規]->[その他]->[アプリを追加]と進み、  
 ![image](https://user-images.githubusercontent.com/61172338/196129575-50da9007-a31e-4e7d-89ce-e831d2f7bce6.png)  
-`Colaboratory`を見つけてインストールする。
-![image](https://user-images.githubusercontent.com/61172338/196129700-694cc249-a576-46f0-8d91-31afd0d69e6e.png)
+
+`Colaboratory`を見つけてインストールする。  
+![image](https://user-images.githubusercontent.com/61172338/196129700-694cc249-a576-46f0-8d91-31afd0d69e6e.png)  
+
+## 2. 解析したいデータを Googleドライブ上にアップロードする。
+ここでの例では、マイドライブの中に practice というディレクトリを作って、その中に Habble.txt というファイルをアップロードしました。  
+![image](https://user-images.githubusercontent.com/61172338/196130582-61584e4f-ae90-4142-b2c7-4cfde6c86c3a.png)  
+
+## 3. Googleドライブから Google Colab を起動する。
+Googleドライブ上で、[新規]->[その他]->[Google Colaboratory]を選択すると、Google Colab が起動し、Untitiled0.ipynbというノートブックが開かれる。  
+![image](https://user-images.githubusercontent.com/61172338/196131569-f1b331fc-6f7f-4353-8381-4617a3cdd8b0.png)  
+この状態では、まだ Google Colab 側からGoogleドライブ上のファイルが見えていないので、左側に表示されているファイルアイコンをクリック。  
+![image](https://user-images.githubusercontent.com/61172338/196131788-f99e6aeb-61ed-49f1-a724-3338d45be8be.png)  
+`ドライブをマウント`というGoogleドライブっぽいアイコンが表示されるのでクリックし、[Googleドライブに接続]を選択すると、  
+![image](https://user-images.githubusercontent.com/61172338/196132183-92b1ef8d-8b85-4ee1-8dbb-498b589e1397.png)
+
+
+
 
