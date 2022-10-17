@@ -28,8 +28,10 @@ Googleドライブ上で、[新規]->[その他]->[Google Colaboratory]を選択
 ![image](https://user-images.githubusercontent.com/61172338/196131569-f1b331fc-6f7f-4353-8381-4617a3cdd8b0.png)  
 この状態では、まだ Google Colab 側からGoogleドライブ上のファイルが見えていないので、左側に表示されているファイルアイコンをクリック。  
 ![image](https://user-images.githubusercontent.com/61172338/196131788-f99e6aeb-61ed-49f1-a724-3338d45be8be.png)  
-`ドライブをマウント`というGoogleドライブっぽいアイコンが表示されるのでクリックし、[Googleドライブに接続]を選択すると、  
-![image](https://user-images.githubusercontent.com/61172338/196132183-92b1ef8d-8b85-4ee1-8dbb-498b589e1397.png)
+[ドライブをマウント]というGoogleドライブっぽいアイコンが表示されるのでクリックし、[Googleドライブに接続]を選択すると、drive/MyDrive/以下にGoogleドライブ内のファイルが表示される。  
+![image](https://user-images.githubusercontent.com/61172338/196132770-edba7367-ab54-42fe-8ffa-025e03897673.png)
+![image](https://user-images.githubusercontent.com/61172338/196132801-e401d61c-cad4-4af9-b43f-82331b142179.png)
+
 
 
 
