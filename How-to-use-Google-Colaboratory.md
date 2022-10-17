@@ -14,4 +14,7 @@ https://colab.research.google.com/ のサイトにアクセスすると、Google
 
 ## 1. Googleドライブ に Google Colab アプリをインストール。【初回のみ】
 Googleドライブにログインし、[新規]->[その他]->[アプリを追加]と進み、
-![image](https://user-images.githubusercontent.com/61172338/196126330-1559bf6d-3ea0-42ac-b6bb-7a8afb8a9246.png)
+![image](https://user-images.githubusercontent.com/61172338/196129575-50da9007-a31e-4e7d-89ce-e831d2f7bce6.png)  
+`Colaboratory`を見つけてインストールする。
+![image](https://user-images.githubusercontent.com/61172338/196129700-694cc249-a576-46f0-8d91-31afd0d69e6e.png)
+
