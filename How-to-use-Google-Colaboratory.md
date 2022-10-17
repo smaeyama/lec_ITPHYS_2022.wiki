@@ -35,7 +35,8 @@ Googleドライブ上で、[新規]->[その他]->[Google Colaboratory]を選択
 Googleドライブ上のファイルを右クリックすると、[パスをコピー]という選択肢がある。  
 ![image](https://user-images.githubusercontent.com/61172338/196132770-edba7367-ab54-42fe-8ffa-025e03897673.png)  
 このパスを用いて、ファイルをオープンすることができる。  
-![image](https://user-images.githubusercontent.com/61172338/196132801-e401d61c-cad4-4af9-b43f-82331b142179.png)
+![image](https://user-images.githubusercontent.com/61172338/196132801-e401d61c-cad4-4af9-b43f-82331b142179.png)  
+後は通常通り、Pythonでデータを解析したり、グラフを描画したりできる。
 
 
 
