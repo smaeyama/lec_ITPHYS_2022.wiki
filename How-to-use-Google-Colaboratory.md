@@ -31,6 +31,7 @@ Googleドライブ上で、[新規]->[その他]->[Google Colaboratory]を選択
 [ドライブをマウント]というGoogleドライブっぽいアイコンが表示されるのでクリックし、[Googleドライブに接続]を選択すると、
 ![image](https://user-images.githubusercontent.com/61172338/196131788-f99e6aeb-61ed-49f1-a724-3338d45be8be.png)  
 
+drive/MyDrive/以下にGoogleドライブ内のファイルが表示される。  
 ![image](https://user-images.githubusercontent.com/61172338/196133557-4d135a0c-0b08-433b-bdb9-5587d9b3dfb2.png)  
 ※この例では、Googleドライブ上で[新規]->[その他]->[Google Colaboratory]を選択する際にマイドライブの中の practice ディレクトリを開いた状態で実行したために、新規に開かれたUntitled0.ipynbというノートブックも drive/MyDrive/practice/Untitled0.ipynb という場所に作成されたことが確認できる。
 
