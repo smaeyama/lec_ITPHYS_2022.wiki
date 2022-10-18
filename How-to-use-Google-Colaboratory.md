@@ -25,7 +25,7 @@ Googleドライブにログインし、[新規]->[その他]->[アプリを追�
 ## 3. GoogleドライブからGoogle Colab を起動し、Googleドライブをマウントする。
 Googleドライブ上で、[新規]->[その他]->[Google Colaboratory]を選択すると、Google Colab が起動し、Untitiled0.ipynbというノートブックが開かれる。  
 
-この状態では、まだ Google Colab 側からGoogleドライブ上のファイルが見えていないので、左側に表示されているファイルアイコンをクリック。  
+この状態では、まだ Google Colab 側からGoogleドライブ上のファイルが見えていないので、左側に表示されているディレクトリアイコンをクリック。  
 ![image](https://user-images.githubusercontent.com/61172338/196131569-f1b331fc-6f7f-4353-8381-4617a3cdd8b0.png)  
 
 [ドライブをマウント]というGoogleドライブっぽいアイコンが表示されるのでクリックし、[Googleドライブに接続]を選択すると、
